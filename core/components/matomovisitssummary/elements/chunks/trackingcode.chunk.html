@@ -5,7 +5,7 @@
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     (function() {
-        var u = "//[[++matomovisitssummary.url]]/";
+        var u = "//" + "[[++matomovisitssummary.url]]".trim().replace(/^(https?:)?\/\/|\/+$/gi, "") + "/";
         _paq.push(["setTrackerUrl", u + "matomo.php"]);
         _paq.push(["setSiteId", "[[++matomovisitssummary.siteid]]"]);
         var d = document, g = d.createElement("script"), s = d.getElementsByTagName("script")[0];

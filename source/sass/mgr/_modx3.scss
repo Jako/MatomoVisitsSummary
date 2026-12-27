@@ -1,4 +1,6 @@
-#dashboard-block-treehillstudio-matomovisitssummary.modx3 {
+#dashboard-block-treehillstudio-matomovisitssummary.modx3,
+.dashboard-block.dashboard-block-matomovisitssummary.modx3 {
+  container-type: inline-size;
   iframe {
     height: 256px;
   }
@@ -11,5 +13,10 @@
   .matomo-directlink {
     top: -46px;
   }
+  // In narrow widgets the action buttons, shown on hover, would cover the logo
+  @container (max-width: 520px) {
+    .title-wrapper:hover .treehillstudio-widget-about {
+      visibility: hidden;
+    }
+  }
 }
-

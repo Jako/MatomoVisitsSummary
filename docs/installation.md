@@ -26,5 +26,7 @@ To build and install the package from source you could use [Git Package
 Management](https://github.com/TheBoxer/Git-Package-Management). The GitHub
 repository of MatomoVisitsSummary contains a
 [config.json](https://github.com/Jako/MatomoVisitsSummary/blob/master/_build/config.json)
-to build that package locally. Use this option, if you want to debug
+to build that package locally. The dependencies are not part of the
+repository, so run `composer install` in
+`core/components/matomovisitssummary` first. Use this option, if you want to debug
 MatomoVisitsSummary and/or contribute bugfixes and enhancements.

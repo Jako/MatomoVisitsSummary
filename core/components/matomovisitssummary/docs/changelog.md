@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026.12.27
+
+### Added
+
+- Widgets of the type PHP with an own site id and other own settings
+
+### Changed
+
+- Don't expose server paths in the manager page options
+
+### Fixed
+
+- No cached asset files after an upgrade
+- The graph is not cut off and the logo is not covered in the widget
+- Hint about empty settings and default date
+- Import the PiwikVisitsSummary settings only on a new installation
+- Matomo URL with protocol or trailing slash
+- Encode the username in the statistics link
+- Translations and documentation
+    
 ## [1.1.2] - 2022.11.22
 
 ### Fixed

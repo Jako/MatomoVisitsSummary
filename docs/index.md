@@ -15,7 +15,7 @@ Matomo. The package also includes a chunk with the Matomo tracking code.
 
 ### License
 
-The project is licensed under the [GPLv2 license](https://github.com/Jako/MatomoVisitsSummary/LICENSE.md).
+The project is licensed under the [GPLv2 license](https://github.com/Jako/MatomoVisitsSummary/blob/master/LICENSE.md).
 
 ### Translations [![Default Lexicon](https://hosted.weblate.org/widget/modx-extras/matomovisitssummary/standard/svg-badge.svg)](https://hosted.weblate.org/projects/modx-extras/matomovisitssummary/)
 

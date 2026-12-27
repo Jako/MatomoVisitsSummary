@@ -1,7 +1,7 @@
 # MatomoVisitsSummary
 
-This extra brings the Matomo VisitsSummary Graph to your MODX Dashboard. The
-package also includes a chunk with the matomo tracking code.
+This extra brings the Matomo visits summary graph to your MODX Dashboard. The
+package also includes a chunk with the Matomo tracking code.
 
 ## Installation
 
@@ -13,7 +13,7 @@ Install via package manager. Populate the MODX system settings in the namespace
 `matomovisitssummary` and install the dashboard widgets.
 
 To include the Matomo tracking code in your page, you can use the chunk
-`matomo.trackingcode`. It uses the URL and siteid from the system settings in
+`matomovisitssummary.trackingcode`. It uses the URL and siteid from the system settings in
 the namespace `matomovisitssummary`.
 
 ## Documentation

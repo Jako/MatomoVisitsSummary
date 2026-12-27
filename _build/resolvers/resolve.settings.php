@@ -22,7 +22,6 @@ $success = true;
 if ($object->xpdo) {
     switch ($options[xPDOTransport::PACKAGE_ACTION]) {
         case xPDOTransport::ACTION_INSTALL:
-        case xPDOTransport::ACTION_UPGRADE:
             /** @var modX $modx */
             $modx = &$object->xpdo;
             foreach ($settings as $oldSetting => $newSetting) {
@@ -31,7 +30,9 @@ if ($object->xpdo) {
                 /** @var modSystemSetting $newSettingObject */
                 $newSettingObject = $modx->getObject('modSystemSetting', ['key' => $newSetting]);
                 if ($oldSettingObject && $newSettingObject) {
-                    if ($newSettingObject->get('value') == '') {
+                    // The date setting has a default value, which is replaced too
+                    $isDefaultDate = $newSetting == 'matomovisitssummary.date' && $oldSettingObject->get('value') != '';
+                    if ($newSettingObject->get('value') == '' || $isDefaultDate) {
                         $newSettingObject->set('value', $oldSettingObject->get('value'));
                         $newSettingObject->save();
                         $modx->log(xPDO::LOG_LEVEL_INFO, $oldSetting . ' setting copied to ' . $newSetting);
@@ -39,6 +40,7 @@ if ($object->xpdo) {
                 }
             }
             break;
+        case xPDOTransport::ACTION_UPGRADE:
         case xPDOTransport::ACTION_UNINSTALL:
             break;
     }

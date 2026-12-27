@@ -23,8 +23,10 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
         developed by Treehill Studio - MODX development in Münsterland.</p>
 
         <p>During the installation, we will collect some statistical data (the
-        hostname, the MODX UUID, the PHP version and the MODX version of your
-        MODX installation). Your data will be kept confidential and under no
+        hostname, the MODX UUID, the PHP version, the MODX version and the
+        manager language of your MODX installation, the old and new package
+        version, the installation type and the time). The data is also sent
+        when the package is uninstalled. Your data will be kept confidential and under no
         circumstances be used for promotional purposes or disclosed to third
         parties. We only like to know the usage count of this package.</p>
         
@@ -35,11 +37,13 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
         $output .= '<h2>Upgrade MatomoVisitsSummary</h2>
 
         <p>MatomoVisitsSummary will be upgraded. This open source extra was
-        <p>developed by Treehill Studio - MODX development in Münsterland.</p>
+        developed by Treehill Studio - MODX development in Münsterland.</p>
         
         <p>During the installation, we will collect some statistical data (the
-        hostname, the MODX UUID, the PHP version and the MODX version of your
-        MODX installation). Your data will be kept confidential and under no
+        hostname, the MODX UUID, the PHP version, the MODX version and the
+        manager language of your MODX installation, the old and new package
+        version, the installation type and the time). The data is also sent
+        when the package is uninstalled. Your data will be kept confidential and under no
         circumstances be used for promotional purposes or disclosed to third
         parties. We only like to know the usage count of this package.</p>
 

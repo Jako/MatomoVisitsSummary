@@ -8,8 +8,8 @@ A MODX Dashboard Widget with the visits summary graph of Matomo
 
 ## Features
 
-This extra brings the Matomo VisitsSummary Graph to your MODX Dashboard. The
-package also includes a chunk with the matomo tracking code.
+This extra brings the Matomo visits summary graph to your MODX Dashboard. The
+package also includes a chunk with the Matomo tracking code.
 
 ## Installation
 

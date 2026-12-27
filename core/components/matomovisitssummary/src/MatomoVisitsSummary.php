@@ -3,7 +3,7 @@
  * MatomoVisitsSummary
  *
  * Copyright 2013-2022 by Christian Seel <hallo@chsmedien.de>
- * Copyright 2022-2025 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2022-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package matomovisitssummary
  * @subpackage classfile
@@ -40,7 +40,7 @@ class MatomoVisitsSummary
      * The version
      * @var string $version
      */
-    public string $version = '1.1.2';
+    public string $version = '1.2.0';
 
     /**
      * The class options
@@ -141,5 +141,91 @@ class MatomoVisitsSummary
     {
         $option = $this->getOption($key, $options, $default);
         return ($option === 'true' || $option === true || $option === '1' || $option === 1);
+    }
+
+    /**
+     * Get the options used by the manager scripts, so that no server paths are output in the manager
+     *
+     * @param array|null $options Options to filter instead of the class options
+     * @return array
+     */
+    public function getManagerOptions(?array $options = null): array
+    {
+        return array_intersect_key($options ?? $this->options, array_flip([
+            'assetsUrl',
+            'connectorUrl',
+            'debug',
+            'modxversion',
+            'version',
+        ]));
+    }
+
+    /**
+     * Render the widget for a dashboard widget of the type PHP, which does not
+     * add the classes and the about logo to the dashboard block itself
+     *
+     * @param array $properties Options that override the system settings, e.g. siteid. Optional.
+     * @return string
+     */
+    public function renderWidget(array $properties = []): string
+    {
+        $this->modx->controller->addLexiconTopic($this->namespace . ':default');
+
+        $imagesUrl = $this->getOption('assetsUrl') . 'img/mgr/';
+        $about = '<span class="treehillstudio-widget-about"><img width="91" height="25" src="' . $imagesUrl . 'treehill-studio-mini.png" srcset="' . $imagesUrl . 'treehill-studio-mini@2x.png 2x" alt="Treehill Studio"></span>';
+
+        // The script moves the about logo into the title of the dashboard block
+        return '<div class="matomovisitssummary-widget" data-modx="' . (int)$this->getOption('modxversion') . '">' . $about . $this->renderContent($properties) . '</div>';
+    }
+
+    /**
+     * Register the assets and render the content of the widget
+     *
+     * @param array $properties Options that override the system settings. Optional.
+     * @return string
+     */
+    public function renderContent(array $properties = []): string
+    {
+        $assetsUrl = $this->getOption('assetsUrl');
+        $jsUrl = $this->getOption('jsUrl') . 'mgr/';
+        $jsSourceUrl = $assetsUrl . '../../../source/js/mgr/';
+        $cssUrl = $this->getOption('cssUrl') . 'mgr/';
+        $cssSourceUrl = $assetsUrl . '../../../source/css/mgr/';
+        // Don't use cached files of a previous version after an upgrade
+        $query = '?v=' . $this->version;
+
+        if ($this->getOption('debug') && ($assetsUrl != MODX_ASSETS_URL . 'components/matomovisitssummary/')) {
+            $this->modx->controller->addJavascript($jsSourceUrl . 'matomovisitssummary.js' . $query);
+            $this->modx->controller->addCss($cssSourceUrl . 'matomovisitssummary.css' . $query);
+        } else {
+            $this->modx->controller->addJavascript($jsUrl . 'matomovisitssummary.min.js' . $query);
+            $this->modx->controller->addCss($cssUrl . 'matomovisitssummary.min.css' . $query);
+        }
+        $this->modx->controller->addHtml('<script type="text/javascript">
+        Ext.onReady(function() {
+            MatomoVisitsSummary.config = ' . json_encode($this->getManagerOptions(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';
+        });
+        </script>');
+
+        // The chunk adds the protocol, so remove an entered one
+        $url = trim((string)$this->getOption('url', $properties, ''));
+        $url = rtrim(preg_replace('#^(https?:)?//#i', '', $url), '/');
+
+        $settings = [
+            'url' => ($url !== '') ? $url . '/' : '',
+            'siteid' => $this->getOption('siteid', $properties, false),
+            'token_auth' => $this->getOption('token_auth', $properties, false),
+            'user' => $this->getOption('user', $properties, false),
+            'password' => $this->getOption('password', $properties, false),
+            'date' => $this->getOption('date', $properties, 'today') ?: 'today',
+        ];
+
+        $tpl = $this->getOption('tpl', $properties, 'matomovisitssummary.iframe');
+
+        if (!$settings['url'] || !$settings['siteid'] || !$settings['token_auth']) {
+            return $this->modx->lexicon('matomovisitssummary.settings_not_found');
+        }
+
+        return $this->modx->getChunk($tpl, $settings);
     }
 }
